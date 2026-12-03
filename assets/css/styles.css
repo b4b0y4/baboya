@@ -550,10 +550,6 @@ footer {
     margin-bottom: var(--spacing-3xl);
   }
 
-  .work-cards {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-
   .work-cards .card {
     overflow: visible;
     flex-direction: column-reverse;
