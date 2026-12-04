@@ -65,7 +65,7 @@ body {
 main {
   flex: 1;
   padding: 0 max(var(--spacing-lg), env(safe-area-inset-right))
-    var(--spacing-lg) max(var(--spacing-lg), env(safe-area-inset-left));
+    var(--spacing-3xl) max(var(--spacing-lg), env(safe-area-inset-left));
 }
 
 /* Header */
@@ -448,10 +448,6 @@ footer {
     a + a {
       margin-inline-start: 0;
     }
-  }
-
-  main {
-    padding: 0 var(--spacing-lg);
   }
 
   .home-wrapper {
