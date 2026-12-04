@@ -91,7 +91,7 @@ header {
 .logo,
 nav a {
   padding: 4px;
-  background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) 10%, transparent);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   transition:
