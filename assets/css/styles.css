@@ -246,13 +246,18 @@ nav a:hover {
     font-size: 0.9em;
     color: var(--color-txt);
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
     margin-top: var(--spacing-xs);
     text-decoration: none;
     transition: color var(--smooth);
     & .dot {
-      text-decoration-line: underline;
-      text-decoration-style: dotted;
+      justify-self: end;
+      color: var(--color-sub);
+      transition: color var(--smooth);
+    }
+    &:hover .dot {
+      color: var(--color-txt);
     }
   }
   &:hover a {
