@@ -100,12 +100,11 @@
             <div class="pointer-to-projects">
               <h2>
                 SOME THINGS I MADE
-                <span class="desktop-arrow">&rarr;</span>
-                <span class="mobile-arrow">&darr;</span>
+                <span class="arrow"></span>
               </h2>
             </div>
           </div>
-          <div class="card-box"></div>
+          <div class="card-box home-cards"></div>
         </div>
       </template>
 
@@ -119,7 +118,7 @@
       </template>
 
       <template id="about">
-        <div id="about-wrapper">
+        <div class="about-wrapper">
           <div class="about-title">
             <h2>ABOUT ME</h2>
           </div>
@@ -256,7 +255,9 @@
             <h3>${title}</h3>
             <p class="card-teaser">${teaser}</p>
           </div>
-          <img src="./assets/img/${title.toLowerCase()}.webp" alt="${title} screenshot" />
+          <div class="img-frame">
+            <img src="./assets/img/${title.toLowerCase()}.webp" alt="${title} screenshot" />
+          </div>
         </div>
       </a>`;
       const nav = document.querySelector("nav"),
