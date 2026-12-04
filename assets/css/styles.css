@@ -404,7 +404,7 @@ footer {
   color: var(--color-sub);
   transition: color var(--smooth);
   &:hover {
-    color: var(--color-txt);
+    color: var(--color-hvr);
   }
 }
 
