@@ -50,8 +50,8 @@
 
         <div class="header-right">
           <nav>
-            <a href="#work">work</a>
-            <a href="#about">about</a>
+            <a href="#work"><span class="key">W</span> WORK</a>
+            <a href="#about"><span class="key">A</span> ABOUT</a>
           </nav>
           <label for="menu-toggle" class="burger-menu">
             <div class="bar"></div>
@@ -62,9 +62,9 @@
 
       <template id="home">
         <div class="home-wrapper">
-          <div class="home-left">
+          <div>
             <div class="intro-accordion">
-              <h2>about &darr;</h2>
+              <h2>ABOUT &darr;</h2>
               <input type="checkbox" id="intro-accordion" />
               <label for="intro-accordion" class="accordion-header">
                 <p>
@@ -83,7 +83,7 @@
               </div>
             </div>
             <div class="connect">
-              <h2>find me on &darr;</h2>
+              <h2>FIND ME ON &darr;</h2>
               <div class="social-links">
                 <a href="https://github.com/b4b0y4" target="_blank">
                   <span>GitHub:</span><span class="dot">@b4b0y4</span>
@@ -98,7 +98,7 @@
             </div>
             <div class="pointer-to-projects">
               <h2>
-                some things I made
+                SOME THINGS I MADE
                 <span class="desktop-arrow">&rarr;</span>
                 <span class="mobile-arrow">&darr;</span>
               </h2>
@@ -111,7 +111,7 @@
       <template id="work">
         <div class="work-wrapper">
           <div class="work-intro">
-            <h2>all the things I made</h2>
+            <h2>ALL THE THINGS I MADE</h2>
           </div>
           <div class="card-box work-cards"></div>
         </div>
@@ -120,7 +120,7 @@
       <template id="about">
         <div id="about-wrapper">
           <div class="about-title">
-            <h2>about me</h2>
+            <h2>ABOUT ME</h2>
           </div>
           <div class="about-intro">
             <p>
@@ -195,61 +195,60 @@
       const cards = [
         {
           href: "https://ooman.baboya.eth.limo",
-          title: "ooman",
+          title: "OOMAN",
           teaser:
-            "Browse, download, and claim cute pixel characters. *100% onchain SVGs*",
+            "BROWSE, DOWNLOAD, AND CLAIM PIXEL CHARACTERS. *100% ONCHAIN SVGS*",
         },
         {
           href: "https://blocks.baboya.eth.limo/",
-          title: "blocks",
+          title: "BLOCKS",
           teaser:
-            "Generate live scripts for any Art Blocks (+Engine) collections.",
+            "GENERATE LIVE SCRIPTS FOR ANY ART BLOCKS (+ENGINE) COLLECTIONS.",
         },
         {
           href: "https://abiface.baboya.eth.limo",
-          title: "abiface",
-          teaser:
-            "Turn any smart contract into a usable interface.",
+          title: "ABIFACE",
+          teaser: "TURN ANY SMART CONTRACT INTO A USABLE INTERFACE.",
         },
         {
           href: "https://pool.baboya.eth.limo",
-          title: "pool",
+          title: "POOL",
           teaser:
-            "A lightweight multi-chain interface for PoolTogether V5 WETH vaults.",
-            workOnly: true,
+            "A MULTI-CHAIN INTERFACE FOR POOLTOGETHER V5 WETH VAULTS.",
+          workOnly: true,
         },
         {
           href: "https://rocket.baboya.eth.limo",
-          title: "rocket",
+          title: "ROCKET",
           teaser:
-            "A minimal web interface for staking and unstaking ETH with Rocket Pool.",
+            "A MINIMAL INTERFACE FOR STAKING AND UNSTAKING ETH WITH ROCKET POOL.",
           workOnly: true,
         },
         {
           href: "https://b4b0y4.github.io/dappkit/",
-          title: "dappkit",
+          title: "DAPPKIT",
           teaser:
-            "A minimal dependency starter template for decentralized applications.",
+            "A MINIMAL DEPENDENCY STARTER TEMPLATE FOR DECENTRALIZED APPLICATIONS.",
           workOnly: true,
         },
         {
           href: "https://b4b0y4.github.io/claimMarket/",
-          title: "rainbow",
+          title: "RAINBOW",
           teaser:
-            "A web app to claim and exchange onchain SVG on Sepolia testnet.",
+            "A WEB APP TO CLAIM AND EXCHANGE ONCHAIN SVG ON SEPOLIA TESTNET.",
           workOnly: true,
         },
         {
           href: "https://b4b0y4.github.io/connect/",
-          title: "connect",
+          title: "CONNECT",
           teaser:
-            "A simple JavaScript connectivity component with EIP-6963 support.",
+            "A SIMPLE JAVASCRIPT CONNECTIVITY COMPONENT WITH EIP-6963 SUPPORT.",
           workOnly: true,
         },
         {
           href: "https://b4b0y4.github.io/fundMe/",
-          title: "fundme",
-          teaser: "My front end for the fund me lesson from @PatrickAlphaC.",
+          title: "FUNDME",
+          teaser: "MY FRONT END FOR THE FUND ME LESSON FROM @PATRICKALPHAC.",
           workOnly: true,
         },
       ];
@@ -260,14 +259,12 @@
             <h3>${title}</h3>
             <p class="card-teaser">${teaser}</p>
           </div>
-          <img src="./assets/img/${title}.webp" alt="${title} screenshot" />
+          <img src="./assets/img/${title.toLowerCase()}.webp" alt="${title} screenshot" />
         </div>
       </a>`;
-      const header = document.querySelector("header"),
-        nav = document.querySelector("nav"),
+      const nav = document.querySelector("nav"),
         main = document.querySelector("main"),
         menuToggle = document.getElementById("menu-toggle");
-      let lastScroll = window.scrollY || 0;
       const loadPage = (page = location.hash.slice(1) || "home") => {
         const id = page.replace(/\//g, "-");
         const template = document.getElementById(id);
@@ -287,20 +284,19 @@
         }
         scrollTo(0, 0);
       };
-      addEventListener(
-        "scroll",
-        () => {
-          header.classList.toggle(
-            "hide",
-            scrollY > lastScroll && scrollY > 100,
-          );
-          lastScroll = scrollY;
-        },
-        { passive: true },
-      );
       addEventListener("hashchange", () => {
         loadPage(location.hash.slice(1));
         menuToggle.checked = false;
+      });
+      addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        const tag = e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable)
+          return;
+        const page = { b: "home", w: "work", a: "about" }[
+          e.key.toLowerCase()
+        ];
+        if (page) location.hash = page;
       });
       nav.addEventListener(
         "click",
