@@ -6,7 +6,6 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="title" content="baboya" />
     <meta
       name="description"
       content="I learned how to code so I could make cool stuff on Ethereum."
@@ -260,47 +259,36 @@
           </div>
         </div>
       </a>`;
-      const nav = document.querySelector("nav"),
-        main = document.querySelector("main"),
-        menuToggle = document.getElementById("menu-toggle");
-      const loadPage = (page = location.hash.slice(1) || "home") => {
-        const id = page.replace(/\//g, "-");
-        const template = document.getElementById(id);
-        if (!template) {
-          location.hash = "home";
-          return;
-        }
-        main.innerHTML = "";
-        main.appendChild(template.content.cloneNode(true));
+      const cardList = (includeAll) =>
+        cards.filter((c) => includeAll || !c.workOnly).map(cardHTML).join("");
+      const homeCards = cardList();
+      const workCards = cardList(true);
+      const main = document.querySelector("main");
+      const menu = document.getElementById("menu-toggle");
+      const keys = { b: "home", w: "work", a: "about" };
+      const route = () => {
+        const page = location.hash.slice(1) || "home";
+        const template = document.getElementById(page);
+        if (!template) return (location.hash = "home");
+        main.replaceChildren(template.content.cloneNode(true));
         const box = main.querySelector(".card-box");
-        if (box) {
-          const isWork = page === "work";
-          box.innerHTML = cards
-            .filter((c) => isWork || !c.workOnly)
-            .map(cardHTML)
-            .join("");
-        }
+        if (box) box.innerHTML = page === "work" ? workCards : homeCards;
         scrollTo(0, 0);
+        menu.checked = false;
       };
-      addEventListener("hashchange", () => {
-        loadPage(location.hash.slice(1));
-        menuToggle.checked = false;
-      });
+      addEventListener("hashchange", route);
       addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
         const tag = e.target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable)
           return;
-        const page = { b: "home", w: "work", a: "about" }[
-          e.key.toLowerCase()
-        ];
+        const page = keys[e.key.toLowerCase()];
         if (page) location.hash = page;
       });
-      nav.addEventListener(
-        "click",
-        (e) => e.target.closest("a") && (menuToggle.checked = false),
-      );
-      loadPage();
+      document.querySelector("nav").addEventListener("click", (e) => {
+        if (e.target.closest("a")) menu.checked = false;
+      });
+      route();
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
   </body>
