@@ -241,7 +241,7 @@ nav a:hover {
     & h3,
     & .card-teaser { display: inline; }
   }
-  & h3 { font-size: 1.1em; }
+  & h3 { font-size: 0.9em; }
   & .card-teaser {
     color: var(--color-sub);
     font-size: 0.9em;
