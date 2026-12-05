@@ -407,9 +407,3 @@ footer {
     border-color: var(--color-hvr);
   }
 }
-
-.home-cards .card-link:active .img-frame,
-.work-cards .card-link:active .card {
-  border-color: var(--color-hvr);
-  transition: none;
-}
