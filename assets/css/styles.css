@@ -99,18 +99,7 @@ nav {
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
-  a {
-    color: var(--color-sub);
-    &:hover { color: var(--color-txt); }
-  }
-}
-
-.logo:hover,
-nav a:hover {
-  background-color: var(--color-hvr);
-  @media (prefers-color-scheme: dark) {
-    color: var(--color-bg);
-  }
+  a { color: var(--color-sub); }
 }
 
 .menu-toggle {
@@ -213,11 +202,10 @@ nav a:hover {
       color: var(--color-sub);
       transition: color var(--smooth);
     }
-    &:hover .dot { color: var(--color-hvr); }
   }
 }
 
-.arrow::after { content: "\2192"; /* → */ }
+.arrow::after { content: "\2192"; }
 
 .card-box {
   display: flex;
@@ -229,7 +217,10 @@ nav a:hover {
 .card-link {
   text-decoration: none;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.card-link:focus-visible { outline: none; }
 
 .card {
   display: flex;
@@ -304,11 +295,6 @@ nav a:hover {
   transition: border-color var(--smooth);
 }
 
-.home-cards .card-link:hover .img-frame,
-.work-cards .card-link:hover .card {
-  border-color: var(--color-hvr);
-}
-
 .about-intro {
   & p {
     line-height: 1.6;
@@ -335,7 +321,6 @@ footer {
   height: 16px;
   color: var(--color-sub);
   transition: color var(--smooth);
-  &:hover { color: var(--color-hvr); }
 }
 
 @media (max-width: 900px) {
@@ -392,7 +377,7 @@ footer {
   .connect h2,
   .pointer-to-projects h2 { margin-top: var(--spacing-md); }
 
-  .arrow::after { content: "\2193"; /* ↓ */ }
+  .arrow::after { content: "\2193"; }
 
   .card {
     flex-direction: column-reverse;
@@ -400,4 +385,30 @@ footer {
   }
 
   .home-cards .img-frame { width: 100%; }
+}
+
+@media (hover: hover) {
+  nav a:hover { color: var(--color-txt); }
+
+  .logo:hover,
+  nav a:hover {
+    background-color: var(--color-hvr);
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-bg);
+    }
+  }
+
+  .social-links a:hover .dot { color: var(--color-hvr); }
+
+  .icon:hover { color: var(--color-hvr); }
+
+  .home-cards .card-link:hover .img-frame,
+  .work-cards .card-link:hover .card {
+    border-color: var(--color-hvr);
+  }
+}
+
+.home-cards .card-link:is(:active, :focus-visible) .img-frame,
+.work-cards .card-link:is(:active, :focus-visible) .card {
+  border-color: var(--color-hvr);
 }
