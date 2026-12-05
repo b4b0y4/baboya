@@ -387,7 +387,7 @@ footer {
   .home-cards .img-frame { width: 100%; }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 1025px) {
   nav a:hover { color: var(--color-txt); }
 
   .logo:hover,
@@ -408,7 +408,8 @@ footer {
   }
 }
 
-.home-cards .card-link:is(:active, :focus-visible) .img-frame,
-.work-cards .card-link:is(:active, :focus-visible) .card {
+.home-cards .card-link:active .img-frame,
+.work-cards .card-link:active .card {
   border-color: var(--color-hvr);
+  transition: none;
 }
