@@ -234,7 +234,7 @@ nav {
   }
   & h3,
   & .card-teaser {
-    font-size: 1em;
+    font-size: 0.9em;
     line-height: 1.6;
   }
   & .card-teaser { color: var(--color-sub); }
