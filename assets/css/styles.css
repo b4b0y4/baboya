@@ -104,15 +104,6 @@ nav a {
   gap: var(--spacing-md);
 }
 
-.key {
-  &::before {
-    content: "[";
-  }
-  &::after {
-    content: "]";
-  }
-}
-
 nav {
   display: flex;
   align-items: center;
