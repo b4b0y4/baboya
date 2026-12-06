@@ -387,7 +387,7 @@ footer {
   .home-cards .img-frame { width: 100%; }
 }
 
-@media (hover: hover) and (min-width: 1025px) {
+@media (hover: hover) {
   nav a:hover { color: var(--color-txt); }
 
   .logo:hover,
