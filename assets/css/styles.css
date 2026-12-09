@@ -345,10 +345,10 @@ footer {
     font-size: 1.3em;
     background-color: var(--color-bg);
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
     gap: var(--spacing-3xl);
-    padding: var(--spacing-xl);
+    padding: calc(80px + env(safe-area-inset-top)) var(--gutter) var(--spacing-xl);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--smooth);
