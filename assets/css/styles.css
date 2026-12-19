@@ -332,7 +332,7 @@ footer {
 @media (max-width: 768px) {
   header {
     background-color: var(--color-bg);
-    box-shadow: 0 0.5px 0 var(--color-sub);
+    border: 1px solid color-mix(in srgb, var(--color-sub) 10%, transparent);
   }
 
   .burger-menu { display: block; }
